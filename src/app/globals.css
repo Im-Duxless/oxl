@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f8fafc;
+  --text: #0f172a;
+}
+
+.dark {
+  --bg: #020617;
+  --text: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(99, 102, 241, .18), transparent 34rem),
+    radial-gradient(circle at top right, rgba(14, 165, 233, .18), transparent 32rem),
+    var(--bg);
+  color: var(--text);
+}
+
+::selection {
+  background: rgba(99, 102, 241, .25);
+}
+
+.glass {
+  background: rgba(255, 255, 255, .72);
+  border: 1px solid rgba(255, 255, 255, .62);
+  box-shadow: 0 20px 60px rgba(15, 23, 42, .10);
+  backdrop-filter: blur(22px);
+}
+
+.dark .glass {
+  background: rgba(15, 23, 42, .62);
+  border: 1px solid rgba(148, 163, 184, .18);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .30);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #2563eb, #7c3aed, #db2777);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl bg-slate-950 px-5 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:shadow-glow active:translate-y-0 dark:bg-white dark:text-slate-950;
+}
+
+.btn-soft {
+  @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white/70 px-5 py-3 text-sm font-bold text-slate-800 transition hover:-translate-y-0.5 hover:border-indigo-200 hover:bg-indigo-50 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100 dark:hover:bg-slate-800;
+}
+
+.input {
+  @apply w-full rounded-2xl border border-slate-200 bg-white/75 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 dark:border-slate-700 dark:bg-slate-900/75 dark:text-slate-100 dark:focus:ring-indigo-950;
+}
+
+.card-hover {
+  @apply transition duration-300 hover:-translate-y-1 hover:shadow-card;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, rgba(226,232,240,.65), rgba(248,250,252,.95), rgba(226,232,240,.65));
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+.dark .skeleton {
+  background: linear-gradient(90deg, rgba(30,41,59,.7), rgba(51,65,85,.8), rgba(30,41,59,.7));
+  background-size: 200% 100%;
+}
